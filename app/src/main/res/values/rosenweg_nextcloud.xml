@@ -8,6 +8,10 @@
     <string name="nc_abmelden">Von der Nextcloud abmelden</string>
     <string name="nc_nicht_angemeldet">Deine Dateien liegen in der Rosenweg-Nextcloud.\nMelde dich einmal mit deinem Rosenweg-Konto an.</string>
     <string name="nc_anmelden">Mit Rosenweg-Konto anmelden</string>
+    <string name="nc_nochmal">Nochmal versuchen</string>
+    <string name="nc_verbinde">Verbinde mit der Rosenweg-Nextcloud …</string>
+    <string name="nc_zugang_fehler">Die Verbindung zur Rosenweg-Nextcloud hat nicht geklappt: %1$s</string>
+    <string name="nc_keine_verbindung">keine Verbindung zum Rosenweg</string>
     <string name="nc_warte_auf_anmeldung">Anmeldung im Browser abschliessen, dann hierher zurückkehren …</string>
     <string name="nc_leer">Dieser Ordner ist leer</string>
     <string name="nc_name">Name</string>

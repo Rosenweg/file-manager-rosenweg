@@ -97,7 +97,13 @@ class NextcloudActivity : SimpleActivity() {
         Rueckschreiben.anstossen(this)
         dav = speicher.laden()?.let { WebDav(it, APP_NAME) }
         anzeigen()
-        if (dav != null) laden()
+        if (dav != null) {
+            laden()
+        } else if (ch.rosenweg4303.cloud.RosenwegAnmeldung.angemeldet(this) &&
+            !ch.rosenweg4303.cloud.RosenwegAnmeldung.geraetDa(this)) {
+            // eigenes Handy, in der App schon angemeldet: Zugang gleich holen, keine zweite Anmeldung
+            anmelden()
+        }
     }
 
     override fun onResume() {
@@ -154,10 +160,13 @@ class NextcloudActivity : SimpleActivity() {
             ncToolbar.menu.findItem(R.id.nc_abmelden)?.isVisible = angemeldet
             ncToolbar.title = if (pfad.isEmpty()) getString(R.string.nc_titel) else pfad.substringAfterLast('/')
             ncRefresh.isEnabled = angemeldet
-            ncLogin.beVisibleIf(!angemeldet && login == null)
+            ncLogin.beVisibleIf(!angemeldet && login == null && !holtZugang)
+            ncLogin.setText(if (zugangFehler != null) R.string.nc_nochmal else R.string.nc_anmelden)
             ncPlaceholder.beVisibleIf(!angemeldet || eintraege.isEmpty())
             ncPlaceholder.text = when {
                 login != null -> getString(R.string.nc_warte_auf_anmeldung)
+                holtZugang -> getString(R.string.nc_verbinde)
+                !angemeldet && zugangFehler != null -> getString(R.string.nc_zugang_fehler, zugangFehler)
                 !angemeldet -> getString(R.string.nc_nicht_angemeldet)
                 else -> getString(R.string.nc_leer)
             }
@@ -169,12 +178,18 @@ class NextcloudActivity : SimpleActivity() {
 
     /** Gemeinsamer Anmeldeschirm (Karte oder Rosenweg-Konto) ist offen. */
     private var wartetAufSchirm = false
+    /** Nextcloud-Zugang wird gerade bei der Anlage geholt. */
+    private var holtZugang = false
+    /** Letzter Fehler beim Holen des Zugangs (Text fuer die Person), null = keiner. */
+    private var zugangFehler: String? = null
 
     /**
      * Eigenes Handy (Stefan 26.11.2026, ab v36): erst in der App anmelden - gemeinsamer
      * Anmeldeschirm aus commons-rosenweg (Rosenweg-Karte oder Rosenweg-Konto, wie der Sperrbildschirm
      * der geteilten Telefone) -, dann holt NextcloudZugang (commons) das App-Passwort von der Anlage.
-     * Geht das nicht, bleibt die Anmeldung direkt bei der Nextcloud im Browser.
+     * Geht das nicht, steht der Grund da und "Nochmal versuchen" holt den Zugang erneut (Stefan
+     * 01.12.2026: keine zweite Anmeldung im Browser mehr). Den Login im Browser gibt es nur noch
+     * auf geteilten Telefonen ohne Zugang von Rosenweg Geraet.
      */
     private fun anmelden() {
         val anmeldung = ch.rosenweg4303.cloud.RosenwegAnmeldung
@@ -190,6 +205,10 @@ class NextcloudActivity : SimpleActivity() {
                 .putExtra(ch.rosenweg4303.cloud.RosenwegAnmeldeSchirm.EXTRA_NEXTCLOUD, true))
             return
         }
+        if (holtZugang) return
+        holtZugang = true
+        zugangFehler = null
+        anzeigen()
         ensureBackgroundThread {
             try {
                 val konto = ch.rosenweg4303.cloud.NextcloudZugang.holen(this, APP_NAME)
@@ -197,13 +216,23 @@ class NextcloudActivity : SimpleActivity() {
                 Nextcloud.anmeldungGeaendert(this)
                 Rueckschreiben.anstossen(this)
                 runOnUiThread {
+                    holtZugang = false
                     dav = WebDav(konto, APP_NAME)
                     pfad = ""
                     startOrdnerOffen = true
                     laden()
                 }
             } catch (e: Exception) {
-                runOnUiThread { loginFlow() }   // z.B. Anlage ohne diesen Weg: direkt bei der Nextcloud
+                val text = when (e) {
+                    is ch.rosenweg4303.cloud.NextcloudZugang.Fehler -> e.message
+                    is java.io.IOException -> getString(R.string.nc_keine_verbindung)
+                    else -> null
+                } ?: e.javaClass.simpleName
+                runOnUiThread {
+                    holtZugang = false
+                    zugangFehler = text
+                    anzeigen()
+                }
             }
         }
     }
