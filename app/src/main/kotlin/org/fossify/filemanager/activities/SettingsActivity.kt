@@ -13,6 +13,7 @@ import org.fossify.filemanager.R
 import org.fossify.filemanager.databinding.ActivitySettingsBinding
 import org.fossify.filemanager.dialogs.ManageVisibleTabsDialog
 import org.fossify.filemanager.extensions.config
+import org.fossify.filemanager.extensions.launchAbout
 import org.fossify.filemanager.helpers.RootHelpers
 import java.util.Locale
 import kotlin.system.exitProcess
@@ -27,6 +28,8 @@ class SettingsActivity : SimpleActivity() {
             setupEdgeToEdge(padBottomSystem = listOf(settingsNestedScrollview))
             setupMaterialScrollListener(binding.settingsNestedScrollview, binding.settingsAppbar)
         }
+        // Rosenweg: gemeinsamer Abschnitt (Konto und Nextcloud, Updates, Ueber) ganz oben
+        RosenwegEinstellungen.einbinden(this, binding.settingsHolder) { launchAbout() }
     }
 
     override fun onResume() {
@@ -34,9 +37,6 @@ class SettingsActivity : SimpleActivity() {
         setupTopAppBar(binding.settingsAppbar, NavigationIcon.Arrow)
 
         setupCustomizeColors()
-        binding.settingsRwUpdatesHolder.setOnClickListener {
-            ch.rosenweg4303.updater.RosenwegUpdater.jetztPruefen(this)
-        }
         setupUseEnglish()
         setupLanguage()
         setupManageFavorites()
