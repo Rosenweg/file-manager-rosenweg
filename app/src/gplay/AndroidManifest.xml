@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rosenweg Play-Fassung (Flavor gplay, AAB fuer Google Play; Rosenweg/Website android-release.yml,
+     play: true). Der Rosenweg Updater ist ganz weg (app/build.gradle.kts); docs/play-richtlinien.md -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Bleiben, beide mit Erklaerung in der Play Console (Dateimanager ist ein erlaubter Fall):
+         MANAGE_EXTERNAL_STORAGE (Zugriff auf alle Dateien) und REQUEST_INSTALL_PACKAGES (APK-Datei
+         antippen = Android-Installer oeffnen; nicht Selbst-Aktualisierung, der Updater fehlt hier). -->
+
+</manifest>
