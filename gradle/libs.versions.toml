@@ -42,5 +42,8 @@ rootshell = { module = "com.github.naveensingh:RootShell", version.ref = "rootsh
 roottools = { module = "com.github.naveensingh:RootTools", version.ref = "roottools" }
 zip4j = { module = "net.lingala.zip4j:zip4j", version.ref = "zip4j" }
 [plugins]
+# Nur auf den Klassenpfad (apply false): AGP 9 nutzt sonst sein eingebautes Kotlin-Gradle-Plugin,
+# das JVM-Target 25 nicht kennt. So gilt die Kotlin-Fassung oben.
+kotlinAndroid = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 android = { id = "com.android.application", version.ref = "gradlePlugins-agp" }
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
