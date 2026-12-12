@@ -105,8 +105,8 @@ class ReadTextActivity : SimpleActivity() {
         }
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, resultData: Intent?) {
-        super.onActivityResult(requestCode, resultCode, resultData)
+    override fun onActivityResultReceived(requestCode: Int, resultCode: Int, resultData: Intent?) {
+        super.onActivityResultReceived(requestCode, resultCode, resultData)
         if (requestCode == SELECT_SAVE_FILE_INTENT && resultCode == Activity.RESULT_OK && resultData != null && resultData.data != null) {
             val outputStream = contentResolver.openOutputStream(resultData.data!!)
 
@@ -190,8 +190,7 @@ class ReadTextActivity : SimpleActivity() {
                     } else {
                         SELECT_SAVE_FILE_INTENT
                     }
-                    @Suppress("DEPRECATION")
-                    startActivityForResult(this, requestCode)
+                    launchForResult(this, requestCode)
                 }
             }
         } else {
