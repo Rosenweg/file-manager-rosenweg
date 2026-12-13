@@ -1,5 +1,5 @@
 [versions]
-rosenwegCloud = "0.16.0"
+rosenwegCloud = "0.17.0"
 #jetbrains
 kotlin = "2.5.0"
 #Detekt
@@ -9,7 +9,7 @@ detektCompose = "0.4.28"
 androidx-swiperefreshlayout = "1.2.0"
 androidx-documentfile = "1.1.0"
 #Fossify
-commons = "7.1.3-rosenweg.19"
+commons = "7.1.3-rosenweg.20"
 #Other
 autofittextview = "0.2.1"
 gestureviews = "2.9.0"
