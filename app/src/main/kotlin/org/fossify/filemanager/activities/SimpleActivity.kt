@@ -46,8 +46,8 @@ open class SimpleActivity : BaseSimpleActivity() {
     override fun getRepositoryName() = "File-Manager"
 
    @SuppressLint("NewApi")
-    override fun onActivityResult(requestCode: Int, resultCode: Int, resultData: Intent?) {
-        super.onActivityResult(requestCode, resultCode, resultData)
+    override fun onActivityResultReceived(requestCode: Int, resultCode: Int, resultData: Intent?) {
+        super.onActivityResultReceived(requestCode, resultCode, resultData)
         isAskingPermissions = false
         if (requestCode == MANAGE_STORAGE_RC && isRPlus()) {
             actionOnPermission?.invoke(Environment.isExternalStorageManager())
@@ -78,12 +78,12 @@ open class SimpleActivity : BaseSimpleActivity() {
                             val intent = Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION)
                             intent.addCategory("android.intent.category.DEFAULT")
                             intent.data = Uri.parse("package:$packageName")
-                            startActivityForResult(intent, MANAGE_STORAGE_RC)
+                            launchForResult(intent, MANAGE_STORAGE_RC)
                         } catch (e: android.content.ActivityNotFoundException) {
                             showErrorToast(e)
                             val intent = Intent()
                             intent.action = Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION
-                            startActivityForResult(intent, MANAGE_STORAGE_RC)
+                            launchForResult(intent, MANAGE_STORAGE_RC)
                         } catch (e: SecurityException) {
                             showErrorToast(e)
                             finish()
