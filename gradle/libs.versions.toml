@@ -1,5 +1,5 @@
 [versions]
-rosenwegCloud = "0.17.0"
+rosenwegCloud = "0.18.0"
 #jetbrains
 kotlin = "2.5.0"
 #Detekt
