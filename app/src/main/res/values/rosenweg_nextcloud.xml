@@ -6,7 +6,7 @@
     <string name="nc_neuer_ordner">Neuer Ordner</string>
     <string name="nc_aktualisieren">Aktualisieren</string>
     <string name="nc_abmelden">Von der Nextcloud abmelden</string>
-    <string name="nc_nicht_angemeldet">Deine Dateien liegen in der Rosenweg-Nextcloud.\nMelde dich einmal mit deinem Rosenweg-Konto an.</string>
+    <string name="nc_nicht_angemeldet">Ihre Dateien liegen in der Rosenweg-Nextcloud.\nMelden Sie sich einmal mit Ihrem Rosenweg-Konto an.</string>
     <string name="nc_anmelden">Mit Rosenweg-Konto anmelden</string>
     <string name="nc_nochmal">Nochmal versuchen</string>
     <string name="nc_verbinde">Verbinde mit der Rosenweg-Nextcloud …</string>
@@ -24,8 +24,8 @@
     <string name="nc_fehler">Nextcloud: %s</string>
     <string name="nc_keine_app">Keine App zum Öffnen gefunden</string>
     <string name="nc_wurzel">Rosenweg Nextcloud</string>
-    <string name="nc_rueck_konflikt">%s: Die Datei wurde inzwischen in der Nextcloud geändert. Deine Fassung liegt daneben als Konfliktkopie.</string>
-    <string name="nc_rueck_gerettet">Keine Schreibrechte am Ort der Datei. Deine Fassung liegt in der Nextcloud unter %s.</string>
+    <string name="nc_rueck_konflikt">%s: Die Datei wurde inzwischen in der Nextcloud geändert. Ihre Fassung liegt daneben als Konfliktkopie.</string>
+    <string name="nc_rueck_gerettet">Keine Schreibrechte am Ort der Datei. Ihre Fassung liegt in der Nextcloud unter %s.</string>
     <string name="nc_rueck_fehler">%1$s konnte nicht in die Nextcloud geschrieben werden: %2$s</string>
     <string name="nc_rueck_offen">Noch %d Änderung(en) werden in die Nextcloud geschrieben. Bitte kurz warten und dann abmelden.</string>
     <string name="nc_in_euro_office">In Euro-Office bearbeiten (Browser)</string>

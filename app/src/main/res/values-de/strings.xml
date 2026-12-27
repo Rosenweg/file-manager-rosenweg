@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_launcher_name">Rosenweg Files</string>
-    <string name="press_back_again">Drücke erneut zum Schließen</string>
+    <string name="press_back_again">Drücken Sie erneut zum Schließen</string>
     <string name="go_to_home_folder">Zum Startverzeichnis wechseln</string>
     <string name="set_as_home_folder">Als Startverzeichnis festlegen</string>
     <string name="home_folder_updated">Startverzeichnis aktualisiert</string>
     <string name="copy_path">Pfad in die Zwischenablage kopieren</string>
     <string name="path_copied">Pfad kopiert</string>
-    <string name="select_audio_file">Bitte wähle eine Audiodatei aus</string>
+    <string name="select_audio_file">Bitte wählen Sie eine Audiodatei aus</string>
     <string name="search_folder">Ordner durchsuchen</string>
     <string name="rooted_device_only">Dies kann nur auf gerooteten Geräten durchgeführt werden</string>
     <string name="recents">Neueste</string>
@@ -30,7 +30,7 @@
     <string name="decompressing_failed">Entpacken fehlgeschlagen</string>
     <string name="manage_favorites">Favoriten verwalten</string>
     <string name="go_to_favorite">Zu Favoriten wechseln</string>
-    <string name="favorites_activity_placeholder">Du kannst häufig benutzte Ordner für einen einfacheren Zugriff zu den Favoriten hinzufügen.</string>
+    <string name="favorites_activity_placeholder">Sie können häufig benutzte Ordner für einen einfacheren Zugriff zu den Favoriten hinzufügen.</string>
     <string name="file_editor">Dateieditor</string>
     <string name="storage_analysis">Speicheranalyse</string>
     <string name="images">Bilder</string>
